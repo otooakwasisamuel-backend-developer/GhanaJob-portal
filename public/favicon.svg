@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gj-fav" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a07df8" />
+      <stop offset="55%" stop-color="#8e63f6" />
+      <stop offset="100%" stop-color="#6a3ae0" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="9.5" fill="url(#gj-fav)" />
+  <path
+    d="M12.2 10.5V9.2C12.2 8.26 12.96 7.5 13.9 7.5H18.1C19.04 7.5 19.8 8.26 19.8 9.2V10.5"
+    stroke="#FFFFFF"
+    stroke-width="2"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <rect x="6.5" y="10.5" width="19" height="14" rx="4" fill="#FFFFFF" />
+  <path
+    d="M16 13.4L17.05 15.72L19.58 15.98L17.69 17.68L18.21 20.17L16 18.9L13.79 20.17L14.31 17.68L12.42 15.98L14.95 15.72L16 13.4Z"
+    fill="#8e63f6"
+  />
+</svg>

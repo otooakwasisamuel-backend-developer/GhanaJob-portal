@@ -1,0 +1,6 @@
+{
+  "name": "GhanaJob.com — Jobs & Recruitment in Ghana",
+  "description": "Multi-page employment and recruitment platform for Ghana featuring job search, employer packages, CV library, and hiring companies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
