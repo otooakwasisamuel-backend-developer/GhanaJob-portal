@@ -87,34 +87,42 @@ function routeToPath(route: PageRoute, jobId?: string): string {
   return `/${route}`;
 }
 
-function parseLocation(): { route: PageRoute; jobId?: string } {
-  const hashRoute = window.location.hash.replace(/^#\/?/, '').trim();
-  const rawPath = hashRoute
-    ? `/${hashRoute}`
-    : window.location.pathname.replace(/\/+$/, '') || '/';
-  const clean = rawPath.replace(/^\/+/, '').trim();
+const KNOWN_APP_ROUTES = new Set<string>([
+  'jobs',
+  'employers',
+  'cvs',
+  'about',
+  'faq',
+  'contact',
+  'sitemap',
+  'auth',
+  'candidate-dashboard',
+  'employer-dashboard',
+  'admin-dashboard',
+]);
 
-  if (!clean || clean === 'home') return { route: 'home' };
-  if (clean.startsWith('jobs/')) {
-    const id = clean.slice(5).trim();
+function parseLocation(): { route: PageRoute; jobId?: string } {
+  const pathnameClean = window.location.pathname.replace(/\/+$/, '').replace(/^\/+/, '').trim();
+  if (pathnameClean) {
+    if (pathnameClean === 'home') return { route: 'home' };
+    if (pathnameClean.startsWith('jobs/')) {
+      const id = pathnameClean.slice(5).trim();
+      if (id) return { route: 'job-detail', jobId: decodeURIComponent(id) };
+    }
+    if (KNOWN_APP_ROUTES.has(pathnameClean)) {
+      return { route: pathnameClean as PageRoute };
+    }
+    return { route: 'home' };
+  }
+
+  // Only inspect hash for legacy /#/route links when at the root path (never hijack Clerk hash sub-routes).
+  const hashClean = window.location.hash.replace(/^#\/?/, '').trim();
+  if (hashClean.startsWith('jobs/')) {
+    const id = hashClean.slice(5).trim();
     if (id) return { route: 'job-detail', jobId: decodeURIComponent(id) };
   }
-  if (
-    [
-      'jobs',
-      'employers',
-      'cvs',
-      'about',
-      'faq',
-      'contact',
-      'sitemap',
-      'auth',
-      'candidate-dashboard',
-      'employer-dashboard',
-      'admin-dashboard',
-    ].includes(clean)
-  ) {
-    return { route: clean as PageRoute };
+  if (KNOWN_APP_ROUTES.has(hashClean)) {
+    return { route: hashClean as PageRoute };
   }
   return { route: 'home' };
 }
@@ -129,20 +137,6 @@ function pushPath(route: PageRoute, jobId?: string, replace = false) {
     window.history.pushState(null, '', nextPath);
   }
 }
-
-const KNOWN_APP_ROUTES = new Set<string>([
-  'jobs',
-  'employers',
-  'cvs',
-  'about',
-  'faq',
-  'contact',
-  'sitemap',
-  'auth',
-  'candidate-dashboard',
-  'employer-dashboard',
-  'admin-dashboard',
-]);
 
 interface ClerkBridgeProps {
   onStateChange: (state: {

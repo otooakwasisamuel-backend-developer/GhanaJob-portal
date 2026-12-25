@@ -98,7 +98,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   onSignOut,
   onBackHome,
 }) => {
-  const [mode, setMode] = useState<'login' | 'register'>(redirectContext?.mode || 'login');
+  const [mode, setMode] = useState<'login' | 'register'>(() => {
+    const hash = window.location.hash.toLowerCase();
+    if (hash.includes('verify-email') || hash.includes('verify')) return 'register';
+    return redirectContext?.mode || 'login';
+  });
   const [role, setRole] = useState<'candidate' | 'employer'>(
     redirectContext?.role === 'employer' ? 'employer' : 'candidate',
   );
