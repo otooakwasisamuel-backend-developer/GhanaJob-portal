@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SignIn, SignUp } from '@clerk/clerk-react';
+import { SignIn, SignUp } from '@clerk/react';
 import { AlertCircle, Briefcase, Building2, ShieldCheck, User } from 'lucide-react';
 import type { AuthRedirectContext, PlatformSettings, UserRole } from '../types';
 import { GhanaJobLogo } from '../components/BrandAssets';
@@ -65,9 +65,11 @@ const CLERK_APPEARANCE = {
     fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
   },
   elements: {
-    rootBox: 'w-full',
-    cardBox: 'w-full shadow-none border-0 bg-transparent',
-    card: 'w-full shadow-none border-0 bg-transparent p-0',
+    rootBox: 'w-full max-w-full',
+    cardBox: 'w-full max-w-full shadow-none border-0 bg-transparent',
+    card: 'w-full max-w-full shadow-none border-0 bg-transparent p-0',
+    alert: 'w-full max-w-full box-border break-words',
+    alertText: 'min-w-0 break-words whitespace-normal',
     headerTitle: 'hidden',
     headerSubtitle: 'hidden',
     footer: 'hidden',
@@ -192,7 +194,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
         </div>
 
         {/* Right Auth Card */}
-        <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-100 soft-float-shadow p-6 sm:p-10 flex flex-col justify-center">
+        <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl border border-slate-100 soft-float-shadow p-6 sm:p-10 flex flex-col justify-center overflow-hidden">
           {!clerkConfigured ? (
             <div className="space-y-4">
               <div className="flex items-start gap-2.5 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3.5 text-[13.5px] text-amber-900">
